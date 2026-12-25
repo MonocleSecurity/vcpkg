@@ -8,6 +8,7 @@ vcpkg_from_github(
         fix-link-include-path.patch
         target-curl.diff
         fix-msvc-training-tools.patch # tesseract-ocr/tesseract#4590
+        diff.patch
 )
 
 vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS

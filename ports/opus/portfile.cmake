@@ -7,6 +7,7 @@ vcpkg_from_github(
     PATCHES
         fix-pkgconfig-version.patch
         fix-arm64-windows-compile.diff # https://github.com/xiph/opus/pull/471
+        diff.patch
 )
 
 vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS

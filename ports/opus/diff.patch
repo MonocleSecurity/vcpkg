@@ -1,0 +1,14 @@
+diff --git a/cmake/OpusFunctions.cmake b/cmake/OpusFunctions.cmake
+index 2db77d7..aed53c9 100644
+--- a/cmake/OpusFunctions.cmake
++++ b/cmake/OpusFunctions.cmake
+@@ -134,7 +134,8 @@ function(opus_detect_sse COMPILER_SUPPORT_SIMD)
+ endfunction()
+ 
+ function(opus_detect_neon COMPILER_SUPPORT_NEON)
+-  if(CMAKE_SYSTEM_PROCESSOR MATCHES "(arm|aarch64|ARM)")
++  # 32-bit ARM needs -mfpu=neon to build the intrinsics, so use the C code there
++  if(CMAKE_SYSTEM_PROCESSOR MATCHES "(arm64|aarch64|ARM64)")
+     message(STATUS "Check NEON support by compiler")
+     check_include_file(arm_neon.h HAVE_ARM_NEON_H)
+     if(HAVE_ARM_NEON_H)
